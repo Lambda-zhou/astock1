@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: astock-main
+    env: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: streamlit run lhb_streamlit.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.20
+      # - key: STREAMLIT_SERVER_HEADLESS
+      #   value: "true"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
